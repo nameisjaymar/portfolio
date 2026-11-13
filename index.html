@@ -42,7 +42,7 @@ a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-ra
 .hero { padding-block: 96px 56px; }
 .hero h1 { font: 400 clamp(46px, 7vw, 80px)/1.04 var(--serif); letter-spacing: -.035em; color: var(--ink); margin-top: 20px; text-wrap: balance; }
 .hero h1 em { font-style: italic; color: var(--teal); }
-.hero-sub { font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 540px; margin-top: 26px; }
+.hero-sub { font: 400 clamp(26px, 3.6vw, 38px)/1.25 var(--serif); letter-spacing: -.015em; color: var(--ink); max-width: 760px; margin-top: 22px; text-wrap: pretty; }
 .stats { display: flex; flex-wrap: wrap; gap: 20px 56px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
 .stat b { display: block; font: 400 clamp(36px, 5vw, 48px)/1 var(--serif); color: var(--ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .stat span { display: block; margin-top: 8px; }
@@ -63,6 +63,18 @@ figcaption b { color: var(--fg); font-weight: 500; }
 .sub-head { font: 400 26px/1.2 var(--serif); color: var(--ink); margin: 0 0 18px; display: flex; align-items: baseline; gap: 12px; }
 .sub-head span { font: 400 12px/1 var(--mono); color: var(--faint); }
 .videos + .sub-head { margin-top: 48px; }
+.reel { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(160deg, #134e4a, #0a0a0a); }
+.reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.reel:hover img { transform: scale(1.03); }
+.reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 45%); }
+.reel-views { position: absolute; left: 14px; bottom: 14px; z-index: 1; color: #fff; font: 400 clamp(26px, 3vw, 34px)/1 var(--serif); letter-spacing: -.02em; }
+.reel-views small { display: block; margin-top: 6px; font: 400 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.reel-ig { position: absolute; top: 12px; right: 12px; z-index: 1; font: 400 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #fff; padding: 6px 9px; border-radius: 999px; background: rgba(0,0,0,.35); backdrop-filter: blur(6px); }
+.avatar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+.avatar-head h3 { font: 400 32px/1.1 var(--serif); color: var(--ink); letter-spacing: -.02em; }
+.avatar-head p { font: 400 12px/1.4 var(--mono); color: var(--faint); }
+.avatar-head p b { color: var(--fg); font-weight: 500; }
+.videos + .avatar-head, .more + .avatar-head { margin-top: 64px; }
 .more { margin-top: 28px; font: 400 12px/1 var(--mono); }
 .more a { color: var(--teal); }
 .more a:hover { opacity: .7; }
@@ -138,22 +150,65 @@ a.contact-item:hover { color: var(--teal); }
 
   <section class="hero">
     <div class="reveal"><span class="label-teal">AI Video Editor</span></div>
-    <h1 class="reveal d1">AI videos that people<br><em>actually watch</em>.</h1>
-    <p class="hero-sub reveal d2">I'm Jay, a Filipino AI video editor. I turn scripts into finished AI presenter videos in English and Spanish, with the same face, outfit and voice in every clip.</p>
+    <p class="hero-sub reveal d1">I'm Jay, a Filipino AI video editor. I turn scripts into finished AI presenter videos in English and Spanish, with the same face, outfit and voice in every clip.</p>
     <div class="stats reveal d3">
-      <div class="stat"><b>36K</b><span class="label">Likes</span></div>
-      <div class="stat"><b>17.5K</b><span class="label">Comments</span></div>
-      <div class="stat"><b>5.1K</b><span class="label">Shares</span></div>
-      <div class="stat"><b>42K</b><span class="label">Followers · 2 pages</span></div>
+      <div class="stat"><b>2.7M+</b><span class="label">Views</span></div>
+      <div class="stat"><b>95K+</b><span class="label">Likes</span></div>
+      <div class="stat"><b>27K+</b><span class="label">Comments</span></div>
+      <div class="stat"><b>91K</b><span class="label">Followers · 3 pages</span></div>
     </div>
   </section>
 
   <section class="block" id="work">
     <div class="section-header reveal">
       <h2 class="section-heading">Recent Work</h2>
-      <span class="section-count">12 videos · Facebook</span>
+      <span class="section-count">20 videos · 2 AI avatars</span>
     </div>
     <!-- To use a Google Drive video instead: src="https://drive.google.com/file/d/FILE_ID/preview" -->
+    <div class="avatar-head reveal">
+      <h3>Tay</h3>
+      <p><b>49.3K</b> followers · <b>2.7M+</b> views · Instagram</p>
+    </div>
+    <div class="videos reveal d1">
+      <figure>
+        <a class="reel" href="https://www.instagram.com/reel/DfAp0ZVN_pq/" target="_blank" rel="noopener" aria-label="Tay reel 1, 1.4M views, opens Instagram"><img src="assets/tay/1.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="reel-ig">Instagram ↗</span><span class="reel-views">1.4M<small>views</small></span></a>
+        <figcaption><span><b>42K</b> likes</span><span><b>5.8K</b> comments</span></figcaption>
+      </figure>
+      <figure>
+        <a class="reel" href="https://www.instagram.com/reel/De-JfcWNyKW/" target="_blank" rel="noopener" aria-label="Tay reel 2, 471K views, opens Instagram"><img src="assets/tay/2.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="reel-ig">Instagram ↗</span><span class="reel-views">471K<small>views</small></span></a>
+        <figcaption><span><b>7.4K</b> likes</span><span><b>913</b> comments</span></figcaption>
+      </figure>
+      <figure>
+        <a class="reel" href="https://www.instagram.com/reel/Dez2m31NkBR/" target="_blank" rel="noopener" aria-label="Tay reel 3, 150K views, opens Instagram"><img src="assets/tay/3.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="reel-ig">Instagram ↗</span><span class="reel-views">150K<small>views</small></span></a>
+        <figcaption><span><b>4.6K</b> likes</span><span><b>1.1K</b> comments</span></figcaption>
+      </figure>
+      <figure>
+        <a class="reel" href="https://www.instagram.com/reel/DfAIAX3x4d3/" target="_blank" rel="noopener" aria-label="Tay reel 4, 82.7K views, opens Instagram"><img src="assets/tay/4.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="reel-ig">Instagram ↗</span><span class="reel-views">82.7K<small>views</small></span></a>
+        <figcaption><span><b>1.1K</b> likes</span><span><b>167</b> comments</span></figcaption>
+      </figure>
+      <figure>
+        <a class="reel" href="https://www.instagram.com/reel/DfS3JDTNV_W/" target="_blank" rel="noopener" aria-label="Tay reel 5, 40.7K views, opens Instagram"><img src="assets/tay/5.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="reel-ig">Instagram ↗</span><span class="reel-views">40.7K<small>views</small></span></a>
+        <figcaption><span><b>1K</b> likes</span><span><b>242</b> comments</span></figcaption>
+      </figure>
+      <figure>
+        <a class="reel" href="https://www.instagram.com/reel/DfPraCXRNRq/" target="_blank" rel="noopener" aria-label="Tay reel 6, 40.5K views, opens Instagram"><img src="assets/tay/6.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="reel-ig">Instagram ↗</span><span class="reel-views">40.5K<small>views</small></span></a>
+        <figcaption><span><b>788</b> likes</span><span><b>254</b> comments</span></figcaption>
+      </figure>
+      <figure>
+        <a class="reel" href="https://www.instagram.com/reel/DfNG8K0RTa-/" target="_blank" rel="noopener" aria-label="Tay reel 7, 34.3K views, opens Instagram"><img src="assets/tay/7.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="reel-ig">Instagram ↗</span><span class="reel-views">34.3K<small>views</small></span></a>
+        <figcaption><span><b>1K</b> likes</span><span><b>393</b> comments</span></figcaption>
+      </figure>
+      <figure>
+        <a class="reel" href="https://www.instagram.com/reel/DekY5TONyfb/" target="_blank" rel="noopener" aria-label="Tay reel 8, 18.8K views, opens Instagram"><img src="assets/tay/8.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="reel-ig">Instagram ↗</span><span class="reel-views">18.8K<small>views</small></span></a>
+        <figcaption><span><b>628</b> likes</span><span><b>599</b> comments</span></figcaption>
+      </figure>
+    </div>
+    <p class="more"><a href="https://www.instagram.com/tay.daily.healing" target="_blank" rel="noopener">Tay on Instagram ↗</a></p>
+
+    <div class="avatar-head reveal">
+      <h3>Sofia</h3>
+      <p><b>42K</b> followers · 2 pages · Facebook</p>
+    </div>
     <h3 class="sub-head reveal">English <span>4 videos</span></h3>
     <div class="videos reveal d1">
       <figure>
@@ -209,7 +264,7 @@ a.contact-item:hover { color: var(--teal); }
         <figcaption><span><b>2.5K</b> likes</span><span><b>977</b> comments</span><span><b>412</b> shares</span></figcaption>
       </figure>
     </div>
-    <p class="more"><a href="https://www.facebook.com/profile.php?id=61591582226116&amp;sk=reels_tab" target="_blank" rel="noopener">English page ↗</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/profile.php?id=61590372424907&amp;sk=reels_tab" target="_blank" rel="noopener">Spanish page ↗</a></p>
+    <p class="more"><a href="https://www.facebook.com/profile.php?id=61591582226116&amp;sk=reels_tab" target="_blank" rel="noopener">Sofia English page ↗</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/profile.php?id=61590372424907&amp;sk=reels_tab" target="_blank" rel="noopener">Sofia Spanish page ↗</a></p>
   </section>
 
   <section class="block" id="tools">
